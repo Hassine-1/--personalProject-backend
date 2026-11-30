@@ -24,9 +24,9 @@ exports.createdUser = async (userData) => {
 };
 
 exports.loginUser = async (userData) => {
-    console.log(userData.email)
+    
     const user = await User.findOne({where:{email:userData.email}})
-    console.log(user)
+    
     if (!user) return {message: 'User not found !!!!'}
 
     const validPassword = await bcrypt.compare(userData.password, user.password)
